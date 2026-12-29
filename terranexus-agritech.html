@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TerraNexus | Agricultural Services, Consulting &amp; Science</title>
+<meta name="description" content="Agricultural consultation, drone services, agronomy, greenhouses, hydroponics, aquaculture, machinery and traceable supply chains. Based in Bari, Italy.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10261c;--leaf:#1f6b45;--lime:#c8f04b;--mist:#eef4ee;--line:#cfddd2;--muted:#52675a}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font:400 1.02rem/1.65 Figtree,system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.12;letter-spacing:-.02em}
+h1{font-size:clamp(2.4rem,5.5vw,4.3rem);font-weight:800}
+h2{font-size:clamp(1.8rem,3.6vw,2.7rem);margin-bottom:14px}
+h3{font-size:1.25rem;margin-bottom:8px}
+.wrap{width:92%;max-width:1160px;margin:auto}
+section{padding:88px 0}
+.lead{max-width:62ch;color:var(--muted);margin-bottom:40px}
+a{color:var(--leaf)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
+header{position:sticky;top:0;z-index:9;background:#fffffff2;border-bottom:1px solid var(--line)}
+nav{display:flex;justify-content:space-between;align-items:center;height:72px}
+.logo{font:800 1.25rem "Bricolage Grotesque",sans-serif;color:var(--ink);text-decoration:none}
+#menu{display:flex;gap:26px;list-style:none;align-items:center}
+#menu a{color:var(--ink);text-decoration:none;font-weight:600}
+#toggle{display:none;background:none;border:0;font-size:1.6rem}
+.btn{display:inline-block;background:var(--lime);color:var(--ink)!important;padding:12px 24px;border-radius:99px;border:0;font:600 1rem Figtree,sans-serif;text-decoration:none;cursor:pointer}
+.dark{background:var(--ink);color:#fff}
+.dark .lead{color:#c3d5ca}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hero .lead{margin:22px 0 30px;font-size:1.12rem}
+.ghost{color:#fff;margin-left:20px}
+/* field survey map */
+.map{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;transform:rotate(-4deg);padding:12px}
+.map i{aspect-ratio:1;background:#2f8a52;border-radius:3px}
+.map i:nth-child(3n){background:#56a94f}
+.map i:nth-child(5n){background:#9dcc45}
+.map i:nth-child(7n){background:#1f6b45}
+.map i:nth-child(15),.map i:nth-child(16),.map i:nth-child(22){background:#e8a838}
+.scan{position:absolute;left:0;right:0;top:0;height:3px;background:var(--lime);box-shadow:0 0 18px 4px #c8f04b88;animation:scan 5s ease-in-out infinite alternate}
+@keyframes scan{to{top:100%}}
+@media(prefers-reduced-motion:reduce){.scan{animation:none}html{scroll-behavior:auto}}
+.note{font-size:.85rem;color:#9fb8a9;margin-top:14px;text-align:center}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;padding:36px 0;border-bottom:1px solid var(--line)}
+.stats b{display:block;font:800 2.1rem "Bricolage Grotesque",sans-serif;color:var(--leaf)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:36px}
+.grid>div{border-top:3px solid var(--ink);padding-top:18px}
+.dark .grid>div{border-color:var(--lime)}
+.grid ul{padding-left:18px;color:var(--muted)}
+.dark .grid p{color:#c3d5ca}
+.mist{background:var(--mist)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;list-style-position:inside;margin-top:56px}
+.steps li{background:#fff;padding:20px;border-radius:14px;font-weight:600}
+.steps span{display:block;font-weight:400;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+.links a{border:1px solid var(--line);background:#fff;padding:9px 18px;border-radius:99px;text-decoration:none;font-weight:600}
+form{display:grid;gap:14px;background:#fff;color:var(--ink);padding:28px;border-radius:18px}
+label{font-weight:600;font-size:.9rem;display:grid;gap:5px}
+input,select,textarea{width:100%;font:inherit;padding:11px;border:1px solid var(--line);border-radius:8px;background:var(--mist)}
+.dark a{color:var(--lime)}
+footer{padding:30px 0;text-align:center;font-size:.9rem}
+@media(max-width:860px){
+.two{grid-template-columns:1fr}
+#toggle{display:block}
+#menu{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;padding:20px}
+#menu.open{display:flex}
+}
+</style>
+</head>
+<body>
+<header><nav class="wrap">
+  <a class="logo" href="#home">TerraNexus</a>
+  <button id="toggle" aria-label="Toggle menu">&#9776;</button>
+  <ul id="menu">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#drones">Drones</a></li>
+    <li><a href="#agronomy">Agronomy</a></li>
+    <li><a href="#experts">Experts</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a class="btn" href="#contact">Contact us</a></li>
+  </ul>
+</nav></header>
+
+<section id="home" class="dark hero"><div class="wrap two">
+  <div>
+    <h1>Agricultural services, guided by science</h1>
+    <p class="lead">Consultation, field services, machinery and research-based solutions, from soil test to traceable harvest. Based in Bari, Italy, working with partners worldwide.</p>
+    <a class="btn" href="#contact">Book a consultation</a>
+    <a class="ghost" href="#services">See our services</a>
+  </div>
+  <div aria-hidden="true">
+    <div class="map"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><div class="scan"></div></div>
+    <p class="note">Illustrative crop vigour map: amber plots need a closer look</p>
+  </div>
+</div></section>
+
+<div class="wrap stats">
+  <div><b>18</b>Peer-reviewed publications</div>
+  <div><b>3</b>Research collaboration countries: Italy, Canada, Pakistan</div>
+  <div><b>5</b>EU COST Actions</div>
+  <div><b>BIoT-DApp</b>Lab-validated traceability prototype (patent filing in preparation)</div>
+</div>
+
+<section id="services"><div class="wrap">
+  <h2>What we do</h2>
+  <p class="lead">Four connected services for farms, agribusinesses, NGOs and trade partners.</p>
+  <div class="grid">
+    <div><h3>Digital and smart agriculture</h3><ul><li>Precision and climate-smart farming</li><li>IoT environmental sensor networks</li><li>AI and computer vision analytics</li><li>Blockchain and smart contract traceability</li></ul></div>
+    <div><h3>Geospatial and ecological intelligence</h3><ul><li>GIS and remote sensing mapping</li><li>Vegetation and biodiversity analysis</li><li>Soil and water physicochemical assessment</li><li>Sustainability and carbon credit frameworks</li></ul></div>
+    <div><h3>Production systems and inputs</h3><ul><li>Turnkey greenhouses and climate control</li><li>Hydroponics and controlled environments</li><li>Aquaculture planning and management</li><li>Disease-free seedlings (<em>in vitro</em> micropropagation)</li></ul></div>
+    <div><h3>Machinery, trade and infrastructure</h3><ul><li>Machinery supply and advisory</li><li>Supply chain management</li><li>Import and export facilitation</li><li>Quality assurance and traceable sourcing</li></ul></div>
+  </div>
+</div></section>
+
+<section id="drones" class="dark"><div class="wrap">
+  <h2>Agricultural drone services</h2>
+  <p class="lead">See variation across a field early, then act where it is needed.</p>
+  <div class="grid">
+    <div><h3>Crop health mapping</h3><p>Multispectral surveys that highlight water, nutrient or pest stress for ground checking.</p></div>
+    <div><h3>Field and drainage surveys</h3><p>Orthomosaics and elevation models for plot planning, irrigation layout and stand counts.</p></div>
+    <div><h3>Precision application</h3><p>Seeding and spreading, plus spraying only where national law and permits allow it.</p></div>
+    <div><h3>Drone selection and training</h3><p>Advice on choosing equipment, planning flights and meeting aviation rules.</p></div>
+  </div>
+</div></section>
+
+<section id="agronomy" class="mist"><div class="wrap">
+  <h2>Agronomic practices</h2>
+  <p class="lead">Technology works best on top of sound agronomy.</p>
+  <div class="grid">
+    <div><h3>Soil health</h3><p>Soil testing, crop rotation, cover crops, organic matter and reduced tillage.</p></div>
+    <div><h3>Nutrient management</h3><p>Site-specific and variable-rate fertilisation based on soil and crop data.</p></div>
+    <div><h3>Water and salinity</h3><p>Drip irrigation, fertigation, scheduling and saline water management.</p></div>
+    <div><h3>Integrated pest management</h3><p>Monitoring, thresholds and biological control before chemical treatment.</p></div>
+  </div>
+  <ol class="steps">
+    <li>Survey<span>Field visit, sampling and mapping</span></li>
+    <li>Diagnose<span>Find what limits yield</span></li>
+    <li>Plan<span>Practices, inputs and budget</span></li>
+    <li>Implement<span>Equipment, installation and training</span></li>
+    <li>Review<span>Measure results and adjust</span></li>
+  </ol>
+</div></section>
+
+<section id="innovations"><div class="wrap two">
+  <div>
+    <h2>BIoT-DApp: supply chain traceability</h2>
+    <p class="lead">Built and lab-validated through research collaboration in Italy and Canada, it links IoT field sensors to blockchain smart contracts for tamper-evident, soil-to-market records.</p>
+    <a class="btn" href="#contact">Request a pilot consultation</a>
+  </div>
+  <ul class="lead"><li>Real-time soil, water and crop health telemetry</li><li>Immutable traceability records</li><li>Oracle-free IoT-blockchain framework validation</li><li>Computer vision weed and crop performance support</li><li>Export-ready sustainability and carbon credit tracking</li></ul>
+</div></section>
+
+<section id="experts" class="mist"><div class="wrap">
+  <h2>Our experts</h2>
+  <p class="lead">Academic research combined with practical field, growing and trade expertise.</p>
+  <div class="grid">
+    <div><h3>Dr. Sajid Safeer</h3><p><b>Founder and Chief Agritech Scientist</b><br>PhD in Blockchain and DLT (University of Camerino / University of Bari), former researcher at Blockchain@UBC. MPhil and MSc (Gold Medal) in Plant Sciences, with more than 10 years of teaching and research. Climate-smart agriculture, IoT-blockchain, GIS/RS and <em>in vitro</em> micropropagation.</p></div>
+    <div><h3>Greenhouse and aquaculture lead</h3><p><b>Joining soon</b><br>Greenhouse construction, hydroponics and sustainable aquaculture.</p></div>
+    <div><h3>Trade and machinery director</h3><p><b>Joining soon</b><br>Import and export, logistics and farm machinery sourcing.</p></div>
+    <div><h3>AI and precision engineer</h3><p><b>Joining soon</b><br>Remote sensing, computer vision and IoT deployment.</p></div>
+  </div>
+</div></section>
+
+<section id="research"><div class="wrap">
+  <h2>Backed by peer-reviewed research</h2>
+  <p class="lead">Active international research on climate-resilient crops, saline irrigation, agroecology and agri-food policy.</p>
+  <div class="links">
+    <a href="https://orcid.org/0000-0002-0120-5900" target="_blank" rel="noopener">ORCID</a>
+    <a href="https://www.linkedin.com/in/sajid-safeer/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/SajidSafeerSardar" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://blockchain.ubc.ca/profiles/sajid-safeer" target="_blank" rel="noopener">Blockchain@UBC</a>
+  </div>
+</div></section>
+
+<section id="contact" class="dark"><div class="wrap two">
+  <div>
+    <h2>Tell us about your farm or project</h2>
+    <p class="lead">Precision tools, greenhouses, planting material, machinery or traceability: let's work it out together.</p>
+    <p>Email: <a href="mailto:sajid.safeer@uniba.it">sajid.safeer@uniba.it</a><br>Phone / WhatsApp: <a href="tel:+393519840043">+39 351 984 0043</a><br>Via Dante Alighieri 78, 70121 Bari, Italy</p>
+  </div>
+  <form id="form">
+    <label>Full name<input id="name" required></label>
+    <label>Email address<input type="email" id="email" required></label>
+    <label>Service of interest<select id="service">
+      <option>Drone services</option>
+      <option>Agronomy consultation</option>
+      <option>Digital and smart agriculture</option>
+      <option>Geospatial and ecological intelligence</option>
+      <option>Production systems and seedlings</option>
+      <option>Machinery, trade and supply chain</option>
+      <option>Research collaboration</option>
+    </select></label>
+    <label>Project details<textarea id="message" rows="4" required></textarea></label>
+    <button class="btn">Send inquiry by email</button>
+    <small>This opens your email app with the message addressed to Dr. Sajid Safeer.</small>
+  </form>
+</div></section>
+
+<footer>&copy; 2026 TerraNexus AgriTech. All rights reserved. Founded by <a href="https://www.linkedin.com/in/sajid-safeer/">Dr. Sajid Safeer</a></footer>
+
+<script>
+const $ = id => document.getElementById(id);
+$("toggle").onclick = () => $("menu").classList.toggle("open");
+$("menu").onclick = e => { if (e.target.tagName === "A") $("menu").classList.remove("open"); };
+$("form").onsubmit = e => {
+  e.preventDefault();
+  const s = $("service").value;
+  const body = `Name: ${$("name").value.trim()}\nEmail: ${$("email").value.trim()}\nService: ${s}\n\nMessage:\n${$("message").value.trim()}`;
+  location.href = `mailto:sajid.safeer@uniba.it?subject=${encodeURIComponent("TerraNexus AgriTech Inquiry: " + s)}&body=${encodeURIComponent(body)}`;
+};
+</script>
+</body>
+</html>
